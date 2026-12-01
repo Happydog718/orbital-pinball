@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>轨道弹球 · Orbital Pinball</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./css/style.css">
+  <script type="importmap">
+    {"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}
+  </script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="identity"><span class="orbit-mark" aria-hidden="true">●</span>
+        <h1>轨道弹球</h1><span class="wordmark">ORBITAL PINBALL</span>
+      </div>
+      <span class="telemetry" id="fps">— FPS</span>
+    </header>
+    <div class="layout">
+      <section class="stage" aria-label="三维弹球台">
+        <canvas id="table" aria-label="弹球游戏画面"></canvas>
+        <div class="camera-label"><i></i> CAM <span id="view">CLASSIC</span></div>
+        <div class="launch-hint" id="hint"><kbd>SPACE</kbd> 按住蓄力 · 松开发射</div>
+      </section>
+      <aside aria-label="太空指挥台">
+        <div class="console-title"><h2>飞行控制台</h2><span class="pilot-light"></span></div>
+        <section class="score-panel">
+          <div class="row"><label for="score">得分 <small>SCORE</small></label><b id="multiple">×1</b></div>
+          <output id="score">000000</output>
+          <div class="row ball-row"><span>当前球 <b id="ball">1 / 3</b></span><span id="ball-icons" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        </section>
+        <section class="display" aria-label="点阵消息屏">
+          <strong id="message" role="status">等待发射</strong>
+          <span id="status">等待发射</span>
+        </section>
+        <section class="systems">
+          <div class="row"><label for="fuel-bar">燃料</label><b id="fuel">6 / 6</b></div>
+          <progress id="fuel-bar" max="6" value="6"></progress>
+          <div class="row"><label for="charge">弹簧蓄力</label><b id="percent">0%</b></div>
+          <progress id="charge" max="1" value="0"></progress>
+          <div class="row"><span>LOCK 锁球</span><b id="lock"></b></div>
+          <div class="row shield"><span>左路护盾</span><b id="shield">待充能</b></div>
+        </section>
+        <section class="rank"><span class="chevron" aria-hidden="true">❮</span>
+          <div><small>当前军衔</small><strong id="rank">太空军校生</strong></div>
+        </section>
+        <section class="mission">
+          <div class="row"><strong id="mission">靶标演习</strong><b id="progress">0 / 3</b></div>
+          <small id="objective"></small><small id="career"></small>
+        </section>
+        <nav aria-label="快捷控制">
+          <button id="camera" type="button">切换视角 <kbd>C</kbd></button>
+          <button id="mute" type="button" aria-pressed="false">静音 <kbd>M</kbd></button>
+          <button id="pause" type="button">暂停 <kbd>P</kbd></button>
+          <button id="restart" type="button">重开 <kbd>R</kbd></button>
+        </nav>
+        <div class="audio-level"><label for="volume">音量</label><input type="range" id="volume" min="0" max="100" value="55"></div>
+        <details id="records"><summary>本机最高分</summary><ol id="highscores"></ol></details>
+        <button class="help-button" id="show-help" type="button">键位说明</button>
+        <dialog id="help" aria-labelledby="help-title"><h2 id="help-title">键位说明</h2>
+          <dl><dt>Z / ← / A</dt><dd>左挡板</dd><dt>/ / → / D</dt><dd>右挡板</dd>
+            <dt>Space / ↓ / Enter</dt><dd>蓄力发射</dd><dt>X / . / ↑ 或 W</dt><dd>左、右、上摇台</dd>
+            <dt>C / M / R</dt><dd>视角、静音、重开</dd><dt>P</dt><dd>暂停或继续</dd></dl>
+          <form method="dialog"><button>关闭</button></form>
+        </dialog>
+        <dialog id="pause-screen" aria-labelledby="pause-title"><h2 id="pause-title">游戏已暂停</h2>
+          <form method="dialog"><button>继续游戏 <kbd>P</kbd></button></form>
+        </dialog>
+      </aside>
+    </div>
+  </main>
+  <dialog id="entry-dialog" aria-labelledby="entry-title">
+    <form id="entry-form">
+      <h2 id="entry-title">进入本机排行榜</h2><p id="result"></p>
+      <label for="pilot">飞行员姓名</label><input id="pilot" maxlength="20" autocomplete="off" placeholder="飞行员">
+      <p id="save-error" role="status"></p>
+      <nav><button type="submit">保存成绩</button><button type="button" id="skip">跳过</button></nav>
+    </form>
+  </dialog>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
